@@ -51,3 +51,16 @@ Implemented on `redevelopment/studymate-foundation`:
 Deployment: apply migrations `0006_academic_onboarding_and_offerings.sql` and `0007_catalogue_course_workspace.sql` after the earlier migrations. Admins must create approved courses with a department and level before those courses appear for students.
 
 Verification status: source changes committed to the development branch. A local install, TypeScript check, production build and live Supabase/RLS integration test have not been run in this environment. Do not treat the feature as production-verified until those checks pass.
+
+## 2026-12-12 — Lecture transcription pipeline added
+
+- Audio recordings are now accepted by the existing source-processing endpoint alongside TXT, PDF and DOCX.
+- Added a provider-neutral, OpenAI-compatible speech-to-text adapter. It requires server-only `STUDYMATE_STT_BASE_URL`, `STUDYMATE_STT_API_KEY` and `STUDYMATE_STT_MODEL` settings; no speech provider or API key is assumed.
+- Uploaded/recorded audio now triggers transcription and then uses the configured StudyMate OpenRouter model to generate study notes from the transcript.
+- Original transcripts are persisted separately in `source_transcripts`, while transcript chunks are indexed in the existing source-chunk store for course-grounded AI tools.
+- Studio Library now offers a “Transcribe & analyse” action and a “View transcript” action for completed audio recordings.
+- Added migration `0008_source_transcripts.sql`.
+
+Deployment: apply migration 0008 and configure an HTTPS speech-to-text endpoint implementing `POST /audio/transcriptions`. Without those settings, recordings remain safely stored and the UI returns an explicit configuration error rather than pretending transcription succeeded.
+
+Verification: implementation is committed, but provider credentials, a real audio file, database migrations, TypeScript compilation and end-to-end processing have not been tested in this environment.
