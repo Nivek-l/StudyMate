@@ -50,6 +50,6 @@ export async function loadCourseContext(
       start_ms:null as number|null,
     }));
 
-  const combined=[...noteChunks,...sourceChunks].slice(0,36);
+  const combined=[...sourceChunks.slice(0,28),...noteChunks.slice(0,8)];
   return {course,chunks:combined};
 }
