@@ -64,3 +64,16 @@ Verification status: source changes committed to the development branch. A local
 Deployment: apply migration 0008 and configure an HTTPS speech-to-text endpoint implementing `POST /audio/transcriptions`. Without those settings, recordings remain safely stored and the UI returns an explicit configuration error rather than pretending transcription succeeded.
 
 Verification: implementation is committed, but provider credentials, a real audio file, database migrations, TypeScript compilation and end-to-end processing have not been tested in this environment.
+
+## 2026-12-12 — Interactive practice and first adaptive mastery loop
+
+- Added a server-side CBT generation endpoint using the existing structured `cbt` AI feature and the student's selected course.
+- Generated questions and answer keys are persisted server-side; correct answers are not returned to the browser before submission.
+- Added a submission endpoint that grades the saved attempt on the server, stores the result and returns a question-by-question review with explanations.
+- Added topic-level mastery tracking. Each submitted answer updates attempts, correct counts, a rolling accuracy score and a next-review date. Incorrect answers are scheduled sooner; consistently correct topics receive longer review intervals.
+- Replaced the Practice placeholder with a working quiz flow: choose a course and question count, answer MCQs, submit, see the score and review explanations, then identify topics to revisit.
+- Added migration `0009_adaptive_assessment.sql`.
+
+Deployment: apply migrations 0006 through 0009 in sequence. The CBT endpoints require the existing `SUPABASE_SERVICE_ROLE_KEY` server-side setting. The AI quota and provider configuration must also be active.
+
+Verification: code is committed to the development branch. The application has not been installed or compiled locally, and no live Supabase, RLS, AI-provider or Android browser acceptance tests have been executed. The new practice flow must be treated as implementation-complete but unverified until those checks pass.
