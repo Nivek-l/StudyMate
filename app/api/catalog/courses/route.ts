@@ -39,7 +39,7 @@ export async function GET(request: Request) {
       .limit(100);
     if (profile.academic_semester) query = query.or(`semester.is.null,semester.eq."${profile.academic_semester}"`);
     if (profile.academic_session) query = query.or(`academic_session.is.null,academic_session.eq."${profile.academic_session}"`);
-    if (term) query = query.filter('academic_courses.code', 'ilike', `%${term}%`);
+    if (term) query = query.or(`code.ilike.%${term}%,title.ilike.%${term}%`, { foreignTable: 'academic_courses' });
     const { data, error } = await query;
     if (error) return NextResponse.json({ error: 'Course catalogue unavailable.' }, { status: 503 });
 
