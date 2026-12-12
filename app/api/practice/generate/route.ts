@@ -24,7 +24,7 @@ export async function POST(request: Request) {
     if (courseError || !course) throw new AIError('COURSE_NOT_FOUND', 404, 'Course not found.');
 
     const result = await generateAcademicAI(db, {
-      userId: user.id, courseId: course.id, feature: 'cbt',
+      userId: user.id, courseId: course.id, feature: 'cbt', maxTokens: Math.min(5000, count * 240),
       prompt: `Create ${count} multiple-choice revision questions for ${course.code} — ${course.title || 'this course'}. Use the student's processed course sources where available. Mix recall, understanding and application. Every question must have exactly four plausible options. Return each question with: question (string), options (array of four strings), correct_answer (exactly one option string), explanation (brief rationale), topic (specific concept), and difficulty (easy, medium or hard). Do not put the correct answer in the question text. Avoid duplicate questions. If source material is missing, create clearly general course-level questions without pretending they came from uploaded notes.`
     });
 
