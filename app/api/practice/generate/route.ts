@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
-import { authenticatedDatabase } from '../../../../../lib/ai/auth';
+import { authenticatedDatabase } from '../../../../lib/ai/auth';
 import { generateAcademicAI } from '../../../../../lib/ai/service';
 import { AIError, normalizeError } from '../../../../../lib/ai/openrouter';
 
