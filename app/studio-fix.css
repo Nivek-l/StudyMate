@@ -68,3 +68,15 @@
 .main pre,.main code{white-space:pre-wrap;word-break:break-word;max-width:100%}
 .main :where(input,textarea,select,button){max-width:100%;min-width:0}
 @media(max-width:850px){.main{width:100%;padding-inline:clamp(12px,4vw,20px)}.hero{min-width:0}.row{flex-wrap:wrap}}
+
+
+/* Persistent academic onboarding modal */
+.profile-modal-backdrop{position:fixed;inset:0;z-index:100;background:rgba(12,24,48,.62);backdrop-filter:blur(7px);display:grid;place-items:center;padding:16px;overflow-y:auto}
+.profile-modal{width:min(100%,560px);max-height:min(92dvh,850px);overflow-y:auto;background:#fff;border:1px solid #e7eaf2;border-radius:24px;padding:clamp(20px,4vw,32px);box-shadow:0 28px 90px #0c183044;display:grid;gap:15px}
+.profile-modal h2{font-size:clamp(22px,4vw,28px);line-height:1.25;margin:0}
+.profile-modal>p{margin:0;line-height:1.6}
+.profile-form{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.profile-form .field:first-child,.profile-form .field:nth-child(2),.profile-form .field:nth-child(3){grid-column:1/-1}
+.profile-form select:disabled{background:#f3f5fa;color:#98a1b4}
+.profile-footnote{font-size:11px}
+@media(max-width:520px){.profile-modal{padding:19px;border-radius:19px}.profile-form{grid-template-columns:1fr}.profile-form .field{grid-column:1/-1}}
