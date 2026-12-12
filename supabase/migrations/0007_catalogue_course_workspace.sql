@@ -20,3 +20,8 @@ create policy "student academic courses insert own" on public.student_academic_c
         and (o.academic_session is null or p.academic_session is null or o.academic_session=p.academic_session)
     )
   );
+
+-- Treat NULL semester/session as one shared offering variant during admin upserts.
+create unique index if not exists academic_course_offerings_unique_nulls_idx
+  on public.academic_course_offerings(course_id,department_id,level,semester,academic_session)
+  nulls not distinct;
