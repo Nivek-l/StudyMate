@@ -36,3 +36,18 @@ This work is intentionally isolated; do not merge or push it to `main` until rev
 - Automated unit, integration, end-to-end, accessibility and Android device tests.
 
 A feature must not be described as complete until its end-to-end acceptance scenario has passed. This milestone has been committed through the GitHub integration; a local package build/test run has not yet been performed in this environment.
+
+## 2026-12-12 — Academic catalogue integration milestone
+
+Implemented on `redevelopment/studymate-foundation`:
+
+- Student course catalogue API now reads the signed-in student's saved institution, department, level, semester and optional academic session.
+- The catalogue returns only active offerings linked to approved courses for that academic context, and supports search by course code or title.
+- Added a student enrolment endpoint. It validates the offering against the student's academic profile, records the enrolment, and creates the existing student-owned `courses` workspace row so notes, sources, tasks and assessments continue to use their established course foreign keys.
+- Replaced the Courses page's default manual-course-first workflow with available catalogue offerings and an explicit “Add to my courses” action. Existing student course workspaces remain visible and intact.
+- Admin course creation now creates the corresponding student-facing offering when a course has an approved status, department and level.
+- Added migration `0007_catalogue_course_workspace.sql` to link student workspace courses to canonical catalogue courses and prevent duplicate course enrolments/offerings.
+
+Deployment: apply migrations `0006_academic_onboarding_and_offerings.sql` and `0007_catalogue_course_workspace.sql` after the earlier migrations. Admins must create approved courses with a department and level before those courses appear for students.
+
+Verification status: source changes committed to the development branch. A local install, TypeScript check, production build and live Supabase/RLS integration test have not been run in this environment. Do not treat the feature as production-verified until those checks pass.
