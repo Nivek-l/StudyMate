@@ -77,3 +77,7 @@ Verification: implementation is committed, but provider credentials, a real audi
 Deployment: apply migrations 0006 through 0009 in sequence. The CBT endpoints require the existing `SUPABASE_SERVICE_ROLE_KEY` server-side setting. The AI quota and provider configuration must also be active.
 
 Verification: code is committed to the development branch. The application has not been installed or compiled locally, and no live Supabase, RLS, AI-provider or Android browser acceptance tests have been executed. The new practice flow must be treated as implementation-complete but unverified until those checks pass.
+
+## Verification automation
+
+Added `.github/workflows/verify.yml` to run `npm ci`, `npm run typecheck` and `npm run build` on pushes to the main and redevelopment branches and on pull requests into main. The GitHub Actions run has not yet been confirmed; no successful build or typecheck is claimed.
