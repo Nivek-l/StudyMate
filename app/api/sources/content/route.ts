@@ -26,7 +26,6 @@ export async function GET(request:Request){
    'Cache-Control':'private, no-store, max-age=0',
    'X-Content-Type-Options':'nosniff',
    'Referrer-Policy':'no-referrer',
-   'Content-Security-Policy':"default-src 'none'; sandbox",
   }});
  }catch(error){const e=normalizeError(error);return NextResponse.json({error:e.code,message:e.message},{status:e.status});}
 }
